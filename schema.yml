@@ -1,0 +1,5897 @@
+openapi: 3.0.3
+info:
+  title: API E-Courtier
+  version: 1.0.0
+  description: API REST v1 de la plateforme E-Courtier (recherche, location et achat
+    de logements au Sénégal).
+paths:
+  /api/v1/admin/application-fees/:
+    get:
+      operationId: admin_application_fees_list
+      description: File de rapprochement des frais de dossier (les paiements à vérifier
+        d'abord).
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminFeePaymentList'
+          description: ''
+  /api/v1/admin/application-fees/{id}/confirm/:
+    post:
+      operationId: admin_application_fees_confirm_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminFeeConfirmRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminFeeConfirmRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminFeeConfirmRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminFeePayment'
+          description: ''
+  /api/v1/admin/application-fees/{id}/reject/:
+    post:
+      operationId: admin_application_fees_reject_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminFeeRejectRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminFeeRejectRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminFeeRejectRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminFeePayment'
+          description: ''
+  /api/v1/admin/assistant/usage/:
+    get:
+      operationId: admin_assistant_usage_retrieve
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/audit-log/:
+    get:
+      operationId: admin_audit_log_list
+      parameters:
+      - in: query
+        name: action
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: target_type
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAuditLogList'
+          description: ''
+  /api/v1/admin/dashboard/:
+    get:
+      operationId: admin_dashboard_retrieve
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/listings/:
+    get:
+      operationId: admin_listings_list
+      parameters:
+      - in: query
+        name: is_featured
+        schema:
+          type: boolean
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: publication_status
+        schema:
+          type: string
+          enum:
+          - ARCHIVED
+          - DRAFT
+          - PUBLISHED
+          - SUSPENDED
+        description: |-
+          * `DRAFT` - Brouillon
+          * `PUBLISHED` - Publiée
+          * `ARCHIVED` - Archivée
+          * `SUSPENDED` - Suspendue par la modération
+      - in: query
+        name: verification_status
+        schema:
+          type: string
+          enum:
+          - APPROVED
+          - NOT_SUBMITTED
+          - PENDING
+          - REJECTED
+        description: |-
+          * `NOT_SUBMITTED` - Non soumise
+          * `PENDING` - En cours d'examen
+          * `APPROVED` - Vérifiée
+          * `REJECTED` - Refusée
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOwnerListingList'
+          description: ''
+  /api/v1/admin/listings/{id}/featured/:
+    post:
+      operationId: admin_listings_featured_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeaturedRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FeaturedRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FeaturedRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListingDetail'
+          description: ''
+  /api/v1/admin/listings/{id}/moderation/:
+    post:
+      operationId: admin_listings_moderation_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModerationActionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ModerationActionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ModerationActionRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListingDetail'
+          description: ''
+  /api/v1/admin/reports/:
+    get:
+      operationId: admin_reports_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: reason
+        schema:
+          type: string
+          enum:
+          - ABUSIVE_FEES
+          - FRAUD
+          - MISLEADING_PHOTOS
+          - OTHER
+          - UNAVAILABLE
+          - WRONG_INFO
+        description: |-
+          * `FRAUD` - Arnaque ou fraude suspectée
+          * `MISLEADING_PHOTOS` - Photos trompeuses
+          * `WRONG_INFO` - Informations erronées (prix, surface…)
+          * `UNAVAILABLE` - Logement plus disponible
+          * `ABUSIVE_FEES` - Frais de courtage abusifs demandés
+          * `OTHER` - Autre
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - DISMISSED
+          - IN_REVIEW
+          - OPEN
+          - RESOLVED
+        description: |-
+          * `OPEN` - Ouvert
+          * `IN_REVIEW` - En cours d'examen
+          * `RESOLVED` - Traité (mesure prise)
+          * `DISMISSED` - Classé sans suite
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminReportList'
+          description: ''
+  /api/v1/admin/reports/{id}/:
+    post:
+      operationId: admin_reports_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportHandleRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReportHandleRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReportHandleRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminReport'
+          description: ''
+  /api/v1/admin/reviews/:
+    get:
+      operationId: admin_reviews_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - HIDDEN
+          - PUBLISHED
+        description: |-
+          * `PUBLISHED` - Publié
+          * `HIDDEN` - Masqué par la modération
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminReviewList'
+          description: ''
+  /api/v1/admin/reviews/{id}/moderation/:
+    post:
+      operationId: admin_reviews_moderation_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewModerationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewModerationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewModerationRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminReview'
+          description: ''
+  /api/v1/admin/transactions/:
+    get:
+      operationId: admin_transactions_list
+      parameters:
+      - in: query
+        name: is_simulated
+        schema:
+          type: boolean
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - CANCELLED
+          - FAILED
+          - PAID
+          - PENDING
+          - REFUNDED
+        description: |-
+          * `PENDING` - En attente de paiement
+          * `PAID` - Payée
+          * `FAILED` - Échouée
+          * `CANCELLED` - Annulée
+          * `REFUNDED` - Remboursée
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTransactionDetailList'
+          description: ''
+  /api/v1/admin/transactions/{id}/confirm/:
+    post:
+      operationId: admin_transactions_confirm_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminConfirmRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminConfirmRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminConfirmRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionDetail'
+          description: ''
+  /api/v1/admin/transactions/{id}/status/:
+    post:
+      operationId: admin_transactions_status_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminStatusRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminStatusRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminStatusRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionDetail'
+          description: ''
+  /api/v1/admin/users/:
+    get:
+      operationId: admin_users_list
+      parameters:
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: role
+        schema:
+          type: string
+          enum:
+          - ADMIN
+          - AGENT
+          - CUSTOMER
+          - OWNER
+        description: |-
+          * `ADMIN` - Administrateur
+          * `AGENT` - Agent immobilier
+          * `OWNER` - Propriétaire
+          * `CUSTOMER` - Client
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminUserList'
+          description: ''
+  /api/v1/admin/users/{id}/active/:
+    post:
+      operationId: admin_users_active_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminActiveRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminActiveRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminActiveRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUser'
+          description: ''
+  /api/v1/admin/users/{id}/role/:
+    post:
+      operationId: admin_users_role_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminRoleRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminRoleRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminRoleRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUser'
+          description: ''
+  /api/v1/admin/verifications/:
+    get:
+      operationId: admin_verifications_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminRequestList'
+          description: ''
+  /api/v1/admin/verifications/{id}/:
+    get:
+      operationId: admin_verifications_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminRequest'
+          description: ''
+  /api/v1/admin/verifications/{id}/decision/:
+    post:
+      operationId: admin_verifications_decision_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecisionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DecisionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DecisionRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminRequest'
+          description: ''
+  /api/v1/admin/verifications/stats/:
+    get:
+      operationId: admin_verifications_stats_retrieve
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/amenities/:
+    get:
+      operationId: amenities_list
+      tags:
+      - listings
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Amenity'
+          description: ''
+  /api/v1/applications/:
+    get:
+      operationId: applications_list
+      description: 'GET : dossiers du candidat connecté. POST : ouvrir (ou retrouver)
+        le dossier lié à une visite confirmée.'
+      tags:
+      - applications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApplicationList'
+          description: ''
+    post:
+      operationId: applications_create
+      description: 'GET : dossiers du candidat connecté. POST : ouvrir (ou retrouver)
+        le dossier lié à une visite confirmée.'
+      tags:
+      - applications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OpenApplicationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OpenApplicationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OpenApplicationRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationDetail'
+          description: ''
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationDetail'
+          description: ''
+  /api/v1/applications/{id}/:
+    get:
+      operationId: applications_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - applications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationDetail'
+          description: ''
+    patch:
+      operationId: applications_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - applications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedApplicationInfoRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedApplicationInfoRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedApplicationInfoRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationDetail'
+          description: ''
+  /api/v1/applications/{id}/decision/:
+    post:
+      operationId: applications_decision_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - applications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplicationDecisionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ApplicationDecisionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ApplicationDecisionRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationDetail'
+          description: ''
+  /api/v1/applications/{id}/documents/:
+    post:
+      operationId: applications_documents_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - applications
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ApplicationDocumentUploadRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ApplicationDocumentUploadRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationDocument'
+          description: ''
+  /api/v1/applications/{id}/fee/declare/:
+    post:
+      operationId: applications_fee_declare_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - applications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeeDeclareRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FeeDeclareRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FeeDeclareRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationDetail'
+          description: ''
+  /api/v1/applications/{id}/fee/start/:
+    post:
+      operationId: applications_fee_start_create
+      description: 'Ouvre le paiement Wave des frais : renvoie le lien configuré côté
+        serveur, après contrôle du montant.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - applications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/applications/{id}/notes/:
+    post:
+      operationId: applications_notes_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - applications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NoteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/NoteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NoteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationNote'
+          description: ''
+  /api/v1/applications/{id}/request-info/:
+    post:
+      operationId: applications_request_info_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - applications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InfoRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/InfoRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/InfoRequestRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationDetail'
+          description: ''
+  /api/v1/applications/{id}/review/:
+    post:
+      operationId: applications_review_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - applications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationDetail'
+          description: ''
+  /api/v1/applications/{id}/submit/:
+    post:
+      operationId: applications_submit_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - applications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubmitRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubmitRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationDetail'
+          description: ''
+  /api/v1/applications/documents/{doc_id}/:
+    delete:
+      operationId: applications_documents_destroy
+      parameters:
+      - in: path
+        name: doc_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - applications
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/applications/documents/{doc_id}/file/:
+    get:
+      operationId: applications_documents_file_retrieve
+      description: Pièce privée transmise en flux après contrôle d'accès ; aucune
+        mise en cache, aucune URL publique.
+      parameters:
+      - in: path
+        name: doc_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - applications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/applications/received/:
+    get:
+      operationId: applications_received_list
+      description: Dossiers transmis pour les logements dont l'utilisateur est le
+        propriétaire ou l'agent (jamais les brouillons).
+      parameters:
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - applications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApplicationList'
+          description: ''
+  /api/v1/assistant/chat/:
+    post:
+      operationId: assistant_chat_create
+      tags:
+      - assistant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ChatRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ChatRequestRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatResponse'
+          description: ''
+  /api/v1/assistant/conversations/{id}/:
+    get:
+      operationId: assistant_conversations_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - assistant
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/assistant/info/:
+    get:
+      operationId: assistant_info_retrieve
+      tags:
+      - assistant
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIValidationError'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+          description: ''
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '204':
+          description: No response body
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+          description: ''
+  /api/v1/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+          description: ''
+    patch:
+      operationId: auth_me_partial_update
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedMeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedMeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedMeRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIValidationError'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+          description: ''
+  /api/v1/auth/password-reset/:
+    post:
+      operationId: auth_password_reset_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordResetRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PasswordResetRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PasswordResetRequestRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '202':
+          description: No response body
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIValidationError'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+          description: ''
+  /api/v1/auth/password-reset/confirm/:
+    post:
+      operationId: auth_password_reset_confirm_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirmRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirmRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirmRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIBadRequest'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+          description: ''
+  /api/v1/auth/refresh/:
+    post:
+      operationId: auth_refresh_create
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+          description: ''
+  /api/v1/auth/register/:
+    post:
+      operationId: auth_register_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIBadRequest'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+          description: ''
+  /api/v1/contracts/:
+    get:
+      operationId: contracts_list
+      tags:
+      - contracts
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Contract'
+          description: ''
+  /api/v1/contracts/{id}/:
+    get:
+      operationId: contracts_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contract'
+          description: ''
+  /api/v1/contracts/{id}/cancel/:
+    post:
+      operationId: contracts_cancel_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContractCancelRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ContractCancelRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ContractCancelRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contract'
+          description: ''
+  /api/v1/contracts/{id}/download/:
+    get:
+      operationId: contracts_download_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: ''
+  /api/v1/contracts/{id}/send/:
+    post:
+      operationId: contracts_send_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contract'
+          description: ''
+  /api/v1/contracts/{id}/sign/:
+    post:
+      operationId: contracts_sign_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SignRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SignRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contract'
+          description: ''
+  /api/v1/contracts/{id}/terms/:
+    post:
+      operationId: contracts_terms_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TermsRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TermsRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TermsRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contract'
+          description: ''
+  /api/v1/listings/:
+    post:
+      operationId: listings_create
+      tags:
+      - listings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ListingWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ListingWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ListingWriteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListingDetail'
+          description: ''
+  /api/v1/listings/{id}/:
+    get:
+      operationId: listings_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - listings
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListingDetail'
+          description: ''
+    patch:
+      operationId: listings_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - listings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedListingWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedListingWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedListingWriteRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListingDetail'
+          description: ''
+    delete:
+      operationId: listings_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - listings
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/listings/{id}/photos/:
+    post:
+      operationId: listings_photos_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - listings
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PhotoUploadRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PhotoUploadRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Photo'
+          description: ''
+  /api/v1/listings/{id}/photos/{photo_id}/:
+    delete:
+      operationId: listings_photos_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: photo_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - listings
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/listings/{id}/photos/{photo_id}/primary/:
+    post:
+      operationId: listings_photos_primary_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: photo_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - listings
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Photo'
+          description: ''
+  /api/v1/listings/{id}/photos/reorder/:
+    post:
+      operationId: listings_photos_reorder_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - listings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PhotoReorderRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PhotoReorderRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PhotoReorderRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/listings/{id}/publication/:
+    post:
+      operationId: listings_publication_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - listings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublicationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PublicationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PublicationRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListingDetail'
+          description: ''
+  /api/v1/listings/mine/:
+    get:
+      operationId: listings_mine_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOwnerListingList'
+          description: ''
+  /api/v1/listings/mine/stats/:
+    get:
+      operationId: listings_mine_stats_retrieve
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/notifications/:
+    get:
+      operationId: notifications_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedNotificationList'
+          description: ''
+  /api/v1/notifications/read/:
+    post:
+      operationId: notifications_read_create
+      tags:
+      - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MarkReadRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MarkReadRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MarkReadRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/notifications/unread-count/:
+    get:
+      operationId: notifications_unread_count_retrieve
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/reports/:
+    post:
+      operationId: reports_create
+      tags:
+      - reports
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReportCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReportCreateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+          description: ''
+  /api/v1/reports/mine/:
+    get:
+      operationId: reports_mine_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - reports
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReportList'
+          description: ''
+  /api/v1/reviews/listings/{id}/:
+    get:
+      operationId: reviews_listings_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - reviews
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: reviews_listings_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - reviews
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewCreateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Review'
+          description: ''
+  /api/v1/reviews/received/:
+    get:
+      operationId: reviews_received_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminReviewList'
+          description: ''
+  /api/v1/search/listings/:
+    get:
+      operationId: search_listings_list
+      description: Recherche publique paginée parmi les annonces publiées.
+      parameters:
+      - in: query
+        name: amenities
+        schema:
+          type: string
+      - in: query
+        name: bedrooms_min
+        schema:
+          type: integer
+          maximum: 50
+          minimum: 0
+      - in: query
+        name: city
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 80
+      - in: query
+        name: district
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 80
+      - in: query
+        name: featured
+        schema:
+          type: boolean
+          default: false
+      - in: query
+        name: furnished
+        schema:
+          type: boolean
+          nullable: true
+      - in: query
+        name: near_lat
+        schema:
+          type: number
+          format: double
+          maximum: 16.8
+          minimum: 12.0
+      - in: query
+        name: near_lng
+        schema:
+          type: number
+          format: double
+          maximum: -11.3
+          minimum: -17.6
+      - in: query
+        name: ordering
+        schema:
+          enum:
+          - newest
+          - price_asc
+          - price_desc
+          - surface_desc
+          - distance
+          type: string
+          default: newest
+          minLength: 1
+        description: |-
+          * `newest` - newest
+          * `price_asc` - price_asc
+          * `price_desc` - price_desc
+          * `surface_desc` - surface_desc
+          * `distance` - distance
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: price_max
+        schema:
+          type: integer
+          minimum: 0
+      - in: query
+        name: price_min
+        schema:
+          type: integer
+          minimum: 0
+      - in: query
+        name: property_type
+        schema:
+          type: string
+      - in: query
+        name: q
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 100
+      - in: query
+        name: radius_km
+        schema:
+          type: number
+          format: double
+          maximum: 50
+          minimum: 0.2
+          default: 3.0
+      - in: query
+        name: rooms_max
+        schema:
+          type: integer
+          maximum: 50
+          minimum: 0
+      - in: query
+        name: rooms_min
+        schema:
+          type: integer
+          maximum: 50
+          minimum: 0
+      - in: query
+        name: surface_max
+        schema:
+          type: integer
+          minimum: 0
+      - in: query
+        name: surface_min
+        schema:
+          type: integer
+          minimum: 0
+      - in: query
+        name: transaction_type
+        schema:
+          enum:
+          - RENT
+          - SALE
+          type: string
+          minLength: 1
+        description: |-
+          * `RENT` - Location
+          * `SALE` - Vente
+      - in: query
+        name: verified
+        schema:
+          type: boolean
+          default: false
+      tags:
+      - search
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedListingCardList'
+          description: ''
+  /api/v1/search/locations/:
+    get:
+      operationId: search_locations_retrieve
+      tags:
+      - search
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/transactions/:
+    get:
+      operationId: transactions_list
+      parameters:
+      - in: query
+        name: role
+        schema:
+          type: string
+          enum:
+          - customer
+          - owner
+      tags:
+      - transactions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Transaction'
+          description: ''
+    post:
+      operationId: transactions_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+      tags:
+      - transactions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTransactionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreateTransactionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateTransactionRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionDetail'
+          description: ''
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionDetail'
+          description: ''
+  /api/v1/transactions/{id}/:
+    get:
+      operationId: transactions_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - transactions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionDetail'
+          description: ''
+  /api/v1/transactions/{id}/cancel/:
+    post:
+      operationId: transactions_cancel_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - transactions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionCancelRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TransactionCancelRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TransactionCancelRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionDetail'
+          description: ''
+  /api/v1/transactions/{id}/declare/:
+    post:
+      operationId: transactions_declare_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - transactions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeclareRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DeclareRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DeclareRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionDetail'
+          description: ''
+  /api/v1/transactions/{id}/simulate/:
+    post:
+      operationId: transactions_simulate_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - transactions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionDetail'
+          description: ''
+  /api/v1/transactions/{id}/wave/:
+    post:
+      operationId: transactions_wave_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - transactions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/transactions/config/:
+    get:
+      operationId: transactions_config_retrieve
+      tags:
+      - transactions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/transactions/quote/:
+    get:
+      operationId: transactions_quote_retrieve
+      parameters:
+      - in: query
+        name: listing
+        schema:
+          type: string
+        required: true
+      tags:
+      - transactions
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/verification/documents/{doc_id}/:
+    delete:
+      operationId: verification_documents_destroy
+      parameters:
+      - in: path
+        name: doc_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - verification
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/verification/documents/{doc_id}/file/:
+    get:
+      operationId: verification_documents_file_retrieve
+      description: Sert le fichier après contrôle d'accès. Aucune mise en cache autorisée.
+      parameters:
+      - in: path
+        name: doc_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - verification
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/verification/listings/{id}/documents/:
+    get:
+      operationId: verification_listings_documents_list
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - verification
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Document'
+          description: ''
+    post:
+      operationId: verification_listings_documents_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - verification
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DocumentUploadRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DocumentUploadRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+          description: ''
+  /api/v1/verification/listings/{id}/requests/:
+    get:
+      operationId: verification_listings_requests_list
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - verification
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Request'
+          description: ''
+  /api/v1/verification/listings/{id}/submit/:
+    post:
+      operationId: verification_listings_submit_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - verification
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Request'
+          description: ''
+  /api/v1/visits/:
+    get:
+      operationId: visits_list
+      parameters:
+      - in: query
+        name: role
+        schema:
+          type: string
+          enum:
+          - customer
+          - host
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - visits
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Visit'
+          description: ''
+    post:
+      operationId: visits_create
+      tags:
+      - visits
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BookRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BookRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Visit'
+          description: ''
+  /api/v1/visits/{id}/:
+    get:
+      operationId: visits_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - visits
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Visit'
+          description: ''
+  /api/v1/visits/{id}/status/:
+    get:
+      operationId: visits_status_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - visits
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Visit'
+          description: ''
+    post:
+      operationId: visits_status_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - visits
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VisitStatusRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VisitStatusRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VisitStatusRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Visit'
+          description: ''
+  /api/v1/visits/manage/slots/:
+    get:
+      operationId: visits_manage_slots_list
+      parameters:
+      - in: query
+        name: listing
+        schema:
+          type: string
+        required: true
+      tags:
+      - visits
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/HostSlot'
+          description: ''
+    post:
+      operationId: visits_manage_slots_create
+      tags:
+      - visits
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SlotBatchRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SlotBatchRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SlotBatchRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/HostSlot'
+          description: ''
+  /api/v1/visits/manage/slots/{id}/:
+    delete:
+      operationId: visits_manage_slots_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - visits
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/visits/slots/:
+    get:
+      operationId: visits_slots_list
+      parameters:
+      - in: query
+        name: from
+        schema:
+          type: string
+      - in: query
+        name: listing
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: to
+        schema:
+          type: string
+      tags:
+      - visits
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Slot'
+          description: ''
+components:
+  schemas:
+    APIBadRequest:
+      type: object
+      properties:
+        code:
+          type: string
+        detail:
+          type: string
+        errors: {}
+      required:
+      - code
+      - detail
+    APIError:
+      type: object
+      properties:
+        code:
+          type: string
+        detail:
+          type: string
+      required:
+      - code
+      - detail
+    APIValidationError:
+      type: object
+      properties:
+        code:
+          type: string
+        detail:
+          type: string
+        errors: {}
+      required:
+      - code
+      - detail
+      - errors
+    ActionEnum:
+      enum:
+      - suspend
+      - restore
+      type: string
+      description: |-
+        * `suspend` - suspend
+        * `restore` - restore
+    AdminActiveRequest:
+      type: object
+      properties:
+        is_active:
+          type: boolean
+        reason:
+          type: string
+          maxLength: 200
+      required:
+      - is_active
+    AdminConfirmRequest:
+      type: object
+      properties:
+        provider_reference:
+          type: string
+          minLength: 1
+          pattern: ^[A-Za-z0-9_\-]{6,64}$
+        note:
+          type: string
+          default: ''
+          maxLength: 300
+      required:
+      - provider_reference
+    AdminFeeConfirmRequest:
+      type: object
+      properties:
+        provider_reference:
+          type: string
+          minLength: 1
+          pattern: ^[A-Za-z0-9_\-]{6,64}$
+        note:
+          type: string
+          default: ''
+          maxLength: 300
+      required:
+      - provider_reference
+    AdminFeePayment:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        amount:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          title: Frais de dossier (FCFA)
+        currency:
+          type: string
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/AdminFeePaymentStatusEnum'
+        status_label:
+          type: string
+          readOnly: true
+        reference:
+          type: string
+          readOnly: true
+        provider_reference:
+          type: string
+          title: Référence Wave
+          maxLength: 64
+        checkout_started_at:
+          type: string
+          format: date-time
+          nullable: true
+        declared_at:
+          type: string
+          format: date-time
+          nullable: true
+        confirmed_at:
+          type: string
+          format: date-time
+          nullable: true
+        failure_reason:
+          type: string
+          maxLength: 300
+        application_id:
+          type: string
+          format: uuid
+          readOnly: true
+        application_status:
+          type: string
+          readOnly: true
+        listing_title:
+          type: string
+          readOnly: true
+        customer_name:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amount
+      - application_id
+      - application_status
+      - created_at
+      - currency
+      - customer_name
+      - id
+      - listing_title
+      - reference
+      - status_label
+    AdminFeePaymentStatusEnum:
+      enum:
+      - PENDING
+      - AWAITING_VERIFICATION
+      - CONFIRMED
+      - FAILED
+      - CANCELLED
+      type: string
+      description: |-
+        * `PENDING` - À payer
+        * `AWAITING_VERIFICATION` - Paiement en attente de vérification
+        * `CONFIRMED` - Paiement confirmé
+        * `FAILED` - Paiement non retrouvé
+        * `CANCELLED` - Annulé
+    AdminFeeRejectRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 300
+      required:
+      - reason
+    AdminReport:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        listing:
+          type: string
+          format: uuid
+        listing_title:
+          type: string
+          readOnly: true
+        reason:
+          $ref: '#/components/schemas/ReasonEnum'
+        reason_label:
+          type: string
+          readOnly: true
+        details:
+          type: string
+          maxLength: 1000
+        status:
+          $ref: '#/components/schemas/ReportStatusEnum'
+        status_label:
+          type: string
+          readOnly: true
+        resolution_note:
+          type: string
+          maxLength: 1000
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        handled_at:
+          type: string
+          format: date-time
+          nullable: true
+        reporter_email:
+          type: string
+          readOnly: true
+        listing_status:
+          type: string
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - listing
+      - listing_status
+      - listing_title
+      - reason
+      - reason_label
+      - reporter_email
+      - status_label
+    AdminRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/VerificationRequestStatusEnum'
+          default: PENDING
+        submitted_at:
+          type: string
+          format: date-time
+          readOnly: true
+        decided_at:
+          type: string
+          format: date-time
+          nullable: true
+        decided_by_name:
+          type: string
+          nullable: true
+          readOnly: true
+        decision_reason:
+          type: string
+          maxLength: 1000
+        documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/Document'
+          readOnly: true
+        listing:
+          allOf:
+          - $ref: '#/components/schemas/ListingCard'
+          readOnly: true
+        submitted_by:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+      required:
+      - decided_by_name
+      - documents
+      - id
+      - listing
+      - submitted_at
+      - submitted_by
+    AdminReview:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        owner_rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        comment:
+          type: string
+          maxLength: 1000
+        author_name:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/ReviewStatusEnum'
+        moderation_note:
+          type: string
+          maxLength: 300
+        listing:
+          type: string
+          format: uuid
+        listing_title:
+          type: string
+          readOnly: true
+      required:
+      - author_name
+      - created_at
+      - id
+      - listing
+      - listing_title
+      - owner_rating
+      - rating
+    AdminRoleRequest:
+      type: object
+      properties:
+        role:
+          $ref: '#/components/schemas/UserRoleEnum'
+      required:
+      - role
+    AdminStatusRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/AdminStatusStatusEnum'
+        note:
+          type: string
+          default: ''
+          maxLength: 300
+      required:
+      - status
+    AdminStatusStatusEnum:
+      enum:
+      - FAILED
+      - CANCELLED
+      - REFUNDED
+      type: string
+      description: |-
+        * `FAILED` - FAILED
+        * `CANCELLED` - CANCELLED
+        * `REFUNDED` - REFUNDED
+    AdminUser:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+          title: Adresse e-mail
+        first_name:
+          type: string
+          readOnly: true
+          title: Prénom
+        last_name:
+          type: string
+          readOnly: true
+          title: Nom
+        phone:
+          type: string
+          readOnly: true
+          title: Téléphone
+        role:
+          allOf:
+          - $ref: '#/components/schemas/UserRoleEnum'
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+        last_login:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: Dernière connexion
+      required:
+      - date_joined
+      - email
+      - first_name
+      - id
+      - is_active
+      - last_login
+      - last_name
+      - phone
+      - role
+    Amenity:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 40
+          pattern: ^[-a-zA-Z0-9_]+$
+        label:
+          type: string
+          maxLength: 60
+      required:
+      - label
+      - slug
+    AmountKindEnum:
+      enum:
+      - FIRST_MONTH_RENT
+      - RESERVATION_DEPOSIT
+      type: string
+      description: |-
+        * `FIRST_MONTH_RENT` - Premier mois de loyer
+        * `RESERVATION_DEPOSIT` - Acompte de réservation (achat)
+    ApplicationDecisionRequest:
+      type: object
+      properties:
+        decision:
+          $ref: '#/components/schemas/DecisionEnum'
+        reason:
+          type: string
+          default: ''
+          maxLength: 1000
+      required:
+      - decision
+    ApplicationDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        listing:
+          allOf:
+          - $ref: '#/components/schemas/ListingCard'
+          readOnly: true
+        visit:
+          type: integer
+        status:
+          $ref: '#/components/schemas/ApplicationStatusEnum'
+        status_label:
+          type: string
+          readOnly: true
+        state:
+          type: string
+          readOnly: true
+        customer_name:
+          type: string
+          readOnly: true
+        submitted_at:
+          type: string
+          format: date-time
+          nullable: true
+        decided_at:
+          type: string
+          format: date-time
+          nullable: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        profession:
+          type: string
+          maxLength: 100
+        employer:
+          type: string
+          maxLength: 120
+        monthly_income_xof:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+        household_size:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        move_in_date:
+          type: string
+          format: date
+          nullable: true
+        has_guarantor:
+          type: boolean
+        guarantor_name:
+          type: string
+          maxLength: 120
+        message:
+          type: string
+          maxLength: 1000
+        consent_accepted_at:
+          type: string
+          format: date-time
+          nullable: true
+        first_submitted_at:
+          type: string
+          format: date-time
+          nullable: true
+        info_request_message:
+          type: string
+          maxLength: 1000
+        decision_reason:
+          type: string
+          maxLength: 1000
+        documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApplicationDocument'
+          readOnly: true
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApplicationEvent'
+          readOnly: true
+        requirements:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        payment:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        my_role:
+          type: string
+          nullable: true
+          readOnly: true
+        internal_notes:
+          type: array
+          items: {}
+          nullable: true
+          readOnly: true
+        can_edit:
+          type: boolean
+          readOnly: true
+        responsible:
+          type: object
+          additionalProperties: {}
+          description: Destinataire du dossier, déduit de l'annonce (jamais d'un identifiant
+            fourni par le client) ; sans coordonnées.
+          readOnly: true
+        visit_starts_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - can_edit
+      - customer_name
+      - documents
+      - events
+      - id
+      - internal_notes
+      - listing
+      - my_role
+      - payment
+      - requirements
+      - responsible
+      - state
+      - status_label
+      - updated_at
+      - visit
+      - visit_starts_at
+    ApplicationDocument:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        doc_type:
+          $ref: '#/components/schemas/ApplicationDocumentTypeEnum'
+        doc_type_label:
+          type: string
+          readOnly: true
+        original_name:
+          type: string
+          maxLength: 120
+        content_type:
+          type: string
+          maxLength: 40
+        size:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        uploaded_at:
+          type: string
+          format: date-time
+          readOnly: true
+        submitted:
+          type: boolean
+          readOnly: true
+      required:
+      - content_type
+      - doc_type
+      - doc_type_label
+      - id
+      - original_name
+      - size
+      - submitted
+      - uploaded_at
+    ApplicationDocumentTypeEnum:
+      enum:
+      - ID_CARD
+      - PASSPORT
+      - INCOME_PROOF
+      - EMPLOYMENT_PROOF
+      - RESIDENCE_PROOF
+      - GUARANTOR_ID
+      - OTHER
+      type: string
+      description: |-
+        * `ID_CARD` - Carte nationale d'identité
+        * `PASSPORT` - Passeport
+        * `INCOME_PROOF` - Justificatif de revenus (bulletins de salaire…)
+        * `EMPLOYMENT_PROOF` - Attestation de travail ou d'activité
+        * `RESIDENCE_PROOF` - Justificatif de domicile actuel
+        * `GUARANTOR_ID` - Pièce d'identité du garant
+        * `OTHER` - Autre document
+    ApplicationDocumentUploadRequest:
+      type: object
+      properties:
+        doc_type:
+          $ref: '#/components/schemas/ApplicationDocumentTypeEnum'
+        file:
+          type: string
+          format: binary
+        replaces:
+          type: integer
+          nullable: true
+      required:
+      - doc_type
+      - file
+    ApplicationEvent:
+      type: object
+      properties:
+        event:
+          type: string
+          maxLength: 30
+        from_status:
+          type: string
+          maxLength: 16
+        to_status:
+          type: string
+          maxLength: 16
+        note:
+          type: string
+          maxLength: 1000
+        actor_name:
+          type: string
+          nullable: true
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - actor_name
+      - created_at
+      - event
+    ApplicationList:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        listing:
+          allOf:
+          - $ref: '#/components/schemas/ListingCard'
+          readOnly: true
+        visit:
+          type: integer
+        status:
+          $ref: '#/components/schemas/ApplicationStatusEnum'
+        status_label:
+          type: string
+          readOnly: true
+        state:
+          type: string
+          readOnly: true
+        customer_name:
+          type: string
+          readOnly: true
+        submitted_at:
+          type: string
+          format: date-time
+          nullable: true
+        decided_at:
+          type: string
+          format: date-time
+          nullable: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - customer_name
+      - id
+      - listing
+      - state
+      - status_label
+      - updated_at
+      - visit
+    ApplicationNote:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        text:
+          type: string
+          maxLength: 2000
+        author_name:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - author_name
+      - created_at
+      - id
+      - text
+    ApplicationStatusEnum:
+      enum:
+      - DRAFT
+      - SUBMITTED
+      - UNDER_REVIEW
+      - INFO_REQUESTED
+      - ACCEPTED
+      - REJECTED
+      type: string
+      description: |-
+        * `DRAFT` - Brouillon
+        * `SUBMITTED` - Transmis
+        * `UNDER_REVIEW` - En cours d'examen
+        * `INFO_REQUESTED` - Complément demandé
+        * `ACCEPTED` - Accepté
+        * `REJECTED` - Refusé
+    Attempt:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        provider:
+          $ref: '#/components/schemas/ProviderEnum'
+        status:
+          $ref: '#/components/schemas/AttemptStatusEnum'
+        status_label:
+          type: string
+          readOnly: true
+        provider_reference:
+          type: string
+          default: ''
+          title: Référence Wave
+          maxLength: 64
+        is_simulated:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        declared_at:
+          type: string
+          format: date-time
+          nullable: true
+        confirmed_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - created_at
+      - id
+      - provider
+      - status_label
+    AttemptStatusEnum:
+      enum:
+      - INITIATED
+      - CUSTOMER_DECLARED
+      - CONFIRMED
+      - REJECTED
+      type: string
+      description: |-
+        * `INITIATED` - Redirigé vers le prestataire
+        * `CUSTOMER_DECLARED` - Paiement déclaré par le client (à vérifier)
+        * `CONFIRMED` - Confirmé
+        * `REJECTED` - Non retrouvé / rejeté
+    AuditLog:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        actor_email:
+          type: string
+          readOnly: true
+        action:
+          type: string
+          maxLength: 60
+        target_type:
+          type: string
+          maxLength: 60
+        target_id:
+          type: string
+          maxLength: 40
+        metadata: {}
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - action
+      - actor_email
+      - created_at
+      - id
+      - target_id
+      - target_type
+    AuthResponse:
+      type: object
+      properties:
+        access:
+          type: string
+        user:
+          $ref: '#/components/schemas/Me'
+      required:
+      - access
+      - user
+    BookRequest:
+      type: object
+      properties:
+        slot_id:
+          type: integer
+        message:
+          type: string
+          default: ''
+          maxLength: 500
+      required:
+      - slot_id
+    ChatRequestRequest:
+      type: object
+      properties:
+        message:
+          type: string
+          minLength: 1
+          maxLength: 500
+        conversation_id:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+      - message
+    ChatResponse:
+      type: object
+      properties:
+        conversation_id:
+          type: string
+          format: uuid
+        reply:
+          type: string
+        criteria:
+          type: object
+          additionalProperties: {}
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ListingCard'
+        total:
+          type: integer
+          description: Nombre total d'annonces publiées correspondant exactement (au-delà
+            de celles affichées).
+        alternatives:
+          type: array
+          items:
+            $ref: '#/components/schemas/ListingCard'
+        relaxed:
+          type: array
+          items:
+            type: string
+          description: Critères élargis pour obtenir les alternatives.
+        mode:
+          $ref: '#/components/schemas/ModeEnum'
+        remaining_today:
+          type: integer
+      required:
+      - alternatives
+      - conversation_id
+      - criteria
+      - mode
+      - relaxed
+      - remaining_today
+      - reply
+      - results
+      - total
+    Contract:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        reference:
+          type: string
+          readOnly: true
+        transaction_id:
+          type: string
+          format: uuid
+          readOnly: true
+        listing_title:
+          type: string
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/ContractStatusEnum'
+        status_label:
+          type: string
+          readOnly: true
+        is_simulated:
+          type: boolean
+        special_terms:
+          type: string
+          title: Clauses particulières
+          maxLength: 3000
+        current_version:
+          allOf:
+          - $ref: '#/components/schemas/Version'
+          readOnly: true
+        signatures:
+          type: array
+          items: {}
+          readOnly: true
+        my_role:
+          type: string
+          readOnly: true
+        i_signed:
+          type: boolean
+          readOnly: true
+        legal_notice:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        sent_at:
+          type: string
+          format: date-time
+          nullable: true
+        signed_at:
+          type: string
+          format: date-time
+          nullable: true
+        cancelled_at:
+          type: string
+          format: date-time
+          nullable: true
+        cancel_reason:
+          type: string
+          maxLength: 300
+      required:
+      - created_at
+      - current_version
+      - i_signed
+      - id
+      - legal_notice
+      - listing_title
+      - my_role
+      - reference
+      - signatures
+      - status_label
+      - transaction_id
+    ContractCancelRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 300
+      required:
+      - reason
+    ContractStatusEnum:
+      enum:
+      - DRAFT
+      - PENDING_SIGNATURE
+      - SIGNED
+      - CANCELLED
+      type: string
+      description: |-
+        * `DRAFT` - Brouillon
+        * `PENDING_SIGNATURE` - En attente de signature
+        * `SIGNED` - Signé
+        * `CANCELLED` - Annulé
+    CreateTransactionRequest:
+      type: object
+      properties:
+        listing:
+          type: string
+          format: uuid
+      required:
+      - listing
+    DecisionEnum:
+      enum:
+      - ACCEPTED
+      - REJECTED
+      type: string
+      description: |-
+        * `ACCEPTED` - ACCEPTED
+        * `REJECTED` - REJECTED
+    DecisionRequest:
+      type: object
+      properties:
+        approve:
+          type: boolean
+        reason:
+          type: string
+          default: ''
+          maxLength: 1000
+      required:
+      - approve
+    DeclareRequest:
+      type: object
+      properties:
+        provider_reference:
+          type: string
+          minLength: 1
+          pattern: ^[A-Za-z0-9_\-]{6,64}$
+      required:
+      - provider_reference
+    Document:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        doc_type:
+          $ref: '#/components/schemas/VerificationDocumentTypeEnum'
+        doc_type_label:
+          type: string
+          readOnly: true
+        original_name:
+          type: string
+          maxLength: 120
+        content_type:
+          type: string
+          maxLength: 40
+        size:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        uploaded_at:
+          type: string
+          format: date-time
+          readOnly: true
+        submitted:
+          type: boolean
+          readOnly: true
+      required:
+      - content_type
+      - doc_type
+      - doc_type_label
+      - id
+      - original_name
+      - size
+      - submitted
+      - uploaded_at
+    DocumentUploadRequest:
+      type: object
+      properties:
+        doc_type:
+          $ref: '#/components/schemas/VerificationDocumentTypeEnum'
+        file:
+          type: string
+          format: binary
+      required:
+      - doc_type
+      - file
+    Event:
+      type: object
+      properties:
+        event:
+          type: string
+          maxLength: 40
+        from_status:
+          type: string
+          maxLength: 10
+        to_status:
+          type: string
+          maxLength: 10
+        note:
+          type: string
+          maxLength: 300
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - event
+    FeaturedRequest:
+      type: object
+      properties:
+        featured:
+          type: boolean
+      required:
+      - featured
+    FeeDeclareRequest:
+      type: object
+      properties:
+        provider_reference:
+          type: string
+          minLength: 1
+          pattern: ^[A-Za-z0-9_\-]{6,64}$
+      required:
+      - provider_reference
+    HostSlot:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        listing:
+          type: string
+          format: uuid
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+        is_active:
+          type: boolean
+        booked:
+          type: boolean
+          readOnly: true
+      required:
+      - booked
+      - ends_at
+      - id
+      - listing
+      - starts_at
+    InfoRequestRequest:
+      type: object
+      properties:
+        message:
+          type: string
+          minLength: 1
+          maxLength: 1000
+      required:
+      - message
+    ListingCard:
+      type: object
+      description: Représentation légère pour les listes, la carte et l'assistant.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          title: Titre
+          maxLength: 120
+        property_type:
+          $ref: '#/components/schemas/PropertyTypeEnum'
+        property_type_label:
+          type: string
+          readOnly: true
+        transaction_type:
+          $ref: '#/components/schemas/TransactionTypeEnum'
+        price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1000
+          format: int64
+          title: Prix (FCFA)
+        currency:
+          type: string
+          readOnly: true
+        surface_m2:
+          type: integer
+          maximum: 100000
+          minimum: 5
+          nullable: true
+        rooms:
+          type: integer
+          maximum: 50
+          minimum: 0
+          title: Pièces
+        bedrooms:
+          type: integer
+          maximum: 50
+          minimum: 0
+        bathrooms:
+          type: integer
+          maximum: 50
+          minimum: 0
+        is_furnished:
+          type: boolean
+          title: Meublé
+        city:
+          type: string
+          maxLength: 80
+        district:
+          type: string
+          title: Quartier
+          maxLength: 80
+        latitude:
+          type: number
+          format: double
+          nullable: true
+          readOnly: true
+        longitude:
+          type: number
+          format: double
+          nullable: true
+          readOnly: true
+        is_verified:
+          type: boolean
+          readOnly: true
+        is_featured:
+          type: boolean
+          title: À la une
+        is_demo:
+          type: boolean
+          readOnly: true
+          title: Donnée de démonstration
+        cover:
+          type: string
+          nullable: true
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - city
+      - cover
+      - currency
+      - district
+      - id
+      - is_demo
+      - is_verified
+      - latitude
+      - longitude
+      - price
+      - property_type
+      - property_type_label
+      - title
+      - transaction_type
+    ListingDetail:
+      type: object
+      description: Représentation légère pour les listes, la carte et l'assistant.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          title: Titre
+          maxLength: 120
+        property_type:
+          $ref: '#/components/schemas/PropertyTypeEnum'
+        property_type_label:
+          type: string
+          readOnly: true
+        transaction_type:
+          $ref: '#/components/schemas/TransactionTypeEnum'
+        price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1000
+          format: int64
+          title: Prix (FCFA)
+        currency:
+          type: string
+          readOnly: true
+        surface_m2:
+          type: integer
+          maximum: 100000
+          minimum: 5
+          nullable: true
+        rooms:
+          type: integer
+          maximum: 50
+          minimum: 0
+          title: Pièces
+        bedrooms:
+          type: integer
+          maximum: 50
+          minimum: 0
+        bathrooms:
+          type: integer
+          maximum: 50
+          minimum: 0
+        is_furnished:
+          type: boolean
+          title: Meublé
+        city:
+          type: string
+          maxLength: 80
+        district:
+          type: string
+          title: Quartier
+          maxLength: 80
+        latitude:
+          type: number
+          format: double
+          nullable: true
+          readOnly: true
+        longitude:
+          type: number
+          format: double
+          nullable: true
+          readOnly: true
+        is_verified:
+          type: boolean
+          readOnly: true
+        is_featured:
+          type: boolean
+          title: À la une
+        is_demo:
+          type: boolean
+          readOnly: true
+          title: Donnée de démonstration
+        cover:
+          type: string
+          nullable: true
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+        description:
+          type: string
+          maxLength: 5000
+        address_public:
+          type: string
+          title: Repère public
+          maxLength: 200
+        address_private:
+          type: string
+          nullable: true
+          readOnly: true
+        amenities:
+          type: array
+          items:
+            $ref: '#/components/schemas/Amenity'
+          readOnly: true
+        photos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Photo'
+          readOnly: true
+        owner:
+          allOf:
+          - $ref: '#/components/schemas/PublicUser'
+          readOnly: true
+        publication_status:
+          $ref: '#/components/schemas/PublicationStatusEnum'
+        verification_status:
+          allOf:
+          - $ref: '#/components/schemas/VerificationStatusEnum'
+          readOnly: true
+        verification:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        rating:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        can_manage:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - address_private
+      - amenities
+      - can_manage
+      - city
+      - cover
+      - created_at
+      - currency
+      - description
+      - district
+      - id
+      - is_demo
+      - is_verified
+      - latitude
+      - longitude
+      - owner
+      - photos
+      - price
+      - property_type
+      - property_type_label
+      - rating
+      - title
+      - transaction_type
+      - updated_at
+      - verification
+      - verification_status
+    ListingWriteRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          title: Titre
+          maxLength: 120
+        description:
+          type: string
+          minLength: 1
+          maxLength: 5000
+        property_type:
+          $ref: '#/components/schemas/PropertyTypeEnum'
+        transaction_type:
+          $ref: '#/components/schemas/TransactionTypeEnum'
+        price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1000
+          format: int64
+          title: Prix (FCFA)
+        surface_m2:
+          type: integer
+          maximum: 100000
+          minimum: 5
+          nullable: true
+        rooms:
+          type: integer
+          maximum: 50
+          minimum: 0
+          title: Pièces
+        bedrooms:
+          type: integer
+          maximum: 50
+          minimum: 0
+        bathrooms:
+          type: integer
+          maximum: 50
+          minimum: 0
+        is_furnished:
+          type: boolean
+          title: Meublé
+        city:
+          type: string
+          minLength: 1
+          maxLength: 80
+        district:
+          type: string
+          minLength: 1
+          title: Quartier
+          maxLength: 80
+        address_private:
+          type: string
+          title: Adresse exacte
+          maxLength: 200
+        address_public:
+          type: string
+          title: Repère public
+          maxLength: 200
+        latitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        longitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        amenities:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            pattern: ^[-a-zA-Z0-9_]+$
+      required:
+      - city
+      - description
+      - district
+      - price
+      - property_type
+      - title
+      - transaction_type
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - email
+      - password
+    MarkReadRequest:
+      type: object
+      properties:
+        ids:
+          type: array
+          items:
+            type: integer
+    Me:
+      type: object
+      description: Profil de l'utilisateur connecté. Le rôle et l'e-mail sont en lecture
+        seule.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+          title: Adresse e-mail
+        first_name:
+          type: string
+          title: Prénom
+          maxLength: 80
+        last_name:
+          type: string
+          title: Nom
+          maxLength: 80
+        full_name:
+          type: string
+          readOnly: true
+        phone:
+          title: Téléphone
+          oneOf:
+          - type: string
+            pattern: ^(\+221\s?)?(7[05678]|3[03])\s?\d{3}\s?\d{2}\s?\d{2}$
+            maxLength: 20
+          - type: string
+            maxLength: 0
+        role:
+          allOf:
+          - $ref: '#/components/schemas/UserRoleEnum'
+          readOnly: true
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+        profile:
+          $ref: '#/components/schemas/Profile'
+      required:
+      - date_joined
+      - email
+      - first_name
+      - full_name
+      - id
+      - last_name
+      - role
+    ModeEnum:
+      enum:
+      - llm
+      - rules
+      - fallback
+      type: string
+      description: |-
+        * `llm` - llm
+        * `rules` - rules
+        * `fallback` - fallback
+    ModerationActionRequest:
+      type: object
+      properties:
+        action:
+          $ref: '#/components/schemas/ActionEnum'
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 300
+      required:
+      - action
+      - reason
+    NoteRequest:
+      type: object
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 2000
+      required:
+      - text
+    Notification:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        kind:
+          type: string
+          maxLength: 50
+        title:
+          type: string
+          maxLength: 140
+        body:
+          type: string
+          maxLength: 1000
+        link:
+          type: string
+          maxLength: 200
+        read_at:
+          type: string
+          format: date-time
+          nullable: true
+        sms_status:
+          $ref: '#/components/schemas/SmsStatusEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - body
+      - created_at
+      - id
+      - kind
+      - title
+    OpenApplicationRequest:
+      type: object
+      properties:
+        visit:
+          type: integer
+      required:
+      - visit
+    OwnerListing:
+      type: object
+      description: Représentation légère pour les listes, la carte et l'assistant.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          title: Titre
+          maxLength: 120
+        property_type:
+          $ref: '#/components/schemas/PropertyTypeEnum'
+        property_type_label:
+          type: string
+          readOnly: true
+        transaction_type:
+          $ref: '#/components/schemas/TransactionTypeEnum'
+        price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1000
+          format: int64
+          title: Prix (FCFA)
+        currency:
+          type: string
+          readOnly: true
+        surface_m2:
+          type: integer
+          maximum: 100000
+          minimum: 5
+          nullable: true
+        rooms:
+          type: integer
+          maximum: 50
+          minimum: 0
+          title: Pièces
+        bedrooms:
+          type: integer
+          maximum: 50
+          minimum: 0
+        bathrooms:
+          type: integer
+          maximum: 50
+          minimum: 0
+        is_furnished:
+          type: boolean
+          title: Meublé
+        city:
+          type: string
+          maxLength: 80
+        district:
+          type: string
+          title: Quartier
+          maxLength: 80
+        latitude:
+          type: number
+          format: double
+          nullable: true
+          readOnly: true
+        longitude:
+          type: number
+          format: double
+          nullable: true
+          readOnly: true
+        is_verified:
+          type: boolean
+          readOnly: true
+        is_featured:
+          type: boolean
+          title: À la une
+        is_demo:
+          type: boolean
+          readOnly: true
+          title: Donnée de démonstration
+        cover:
+          type: string
+          nullable: true
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+        publication_status:
+          $ref: '#/components/schemas/PublicationStatusEnum'
+        verification_status:
+          allOf:
+          - $ref: '#/components/schemas/VerificationStatusEnum'
+          readOnly: true
+        visits_pending:
+          type: integer
+          readOnly: true
+          default: 0
+        reports_open:
+          type: integer
+          readOnly: true
+          default: 0
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - city
+      - cover
+      - created_at
+      - currency
+      - district
+      - id
+      - is_demo
+      - is_verified
+      - latitude
+      - longitude
+      - price
+      - property_type
+      - property_type_label
+      - reports_open
+      - title
+      - transaction_type
+      - verification_status
+      - visits_pending
+    PaginatedAdminFeePaymentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminFeePayment'
+    PaginatedAdminReportList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminReport'
+    PaginatedAdminRequestList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminRequest'
+    PaginatedAdminReviewList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminReview'
+    PaginatedAdminUserList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminUser'
+    PaginatedAuditLogList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditLog'
+    PaginatedListingCardList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ListingCard'
+    PaginatedNotificationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notification'
+    PaginatedOwnerListingList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/OwnerListing'
+    PaginatedReportList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Report'
+    PaginatedTransactionDetailList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransactionDetail'
+    PasswordResetConfirmRequest:
+      type: object
+      properties:
+        uid:
+          type: string
+          minLength: 1
+        token:
+          type: string
+          minLength: 1
+        new_password:
+          type: string
+          writeOnly: true
+          minLength: 8
+          maxLength: 128
+      required:
+      - new_password
+      - token
+      - uid
+    PasswordResetRequestRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+      required:
+      - email
+    PatchedApplicationInfoRequest:
+      type: object
+      properties:
+        profession:
+          type: string
+          maxLength: 100
+        employer:
+          type: string
+          maxLength: 120
+        monthly_income_xof:
+          type: integer
+          maximum: 10000000000
+          minimum: 0
+          format: int64
+          nullable: true
+        household_size:
+          type: integer
+          maximum: 30
+          minimum: 1
+          nullable: true
+        move_in_date:
+          type: string
+          format: date
+          nullable: true
+        has_guarantor:
+          type: boolean
+        guarantor_name:
+          type: string
+          maxLength: 120
+        message:
+          type: string
+          maxLength: 1000
+    PatchedListingWriteRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          title: Titre
+          maxLength: 120
+        description:
+          type: string
+          minLength: 1
+          maxLength: 5000
+        property_type:
+          $ref: '#/components/schemas/PropertyTypeEnum'
+        transaction_type:
+          $ref: '#/components/schemas/TransactionTypeEnum'
+        price:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1000
+          format: int64
+          title: Prix (FCFA)
+        surface_m2:
+          type: integer
+          maximum: 100000
+          minimum: 5
+          nullable: true
+        rooms:
+          type: integer
+          maximum: 50
+          minimum: 0
+          title: Pièces
+        bedrooms:
+          type: integer
+          maximum: 50
+          minimum: 0
+        bathrooms:
+          type: integer
+          maximum: 50
+          minimum: 0
+        is_furnished:
+          type: boolean
+          title: Meublé
+        city:
+          type: string
+          minLength: 1
+          maxLength: 80
+        district:
+          type: string
+          minLength: 1
+          title: Quartier
+          maxLength: 80
+        address_private:
+          type: string
+          title: Adresse exacte
+          maxLength: 200
+        address_public:
+          type: string
+          title: Repère public
+          maxLength: 200
+        latitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        longitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        amenities:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            pattern: ^[-a-zA-Z0-9_]+$
+    PatchedMeRequest:
+      type: object
+      description: Profil de l'utilisateur connecté. Le rôle et l'e-mail sont en lecture
+        seule.
+      properties:
+        first_name:
+          type: string
+          minLength: 1
+          title: Prénom
+          maxLength: 80
+        last_name:
+          type: string
+          minLength: 1
+          title: Nom
+          maxLength: 80
+        phone:
+          title: Téléphone
+          oneOf:
+          - type: string
+            pattern: ^(\+221\s?)?(7[05678]|3[03])\s?\d{3}\s?\d{2}\s?\d{2}$
+            maxLength: 20
+          - type: string
+            maxLength: 0
+        profile:
+          $ref: '#/components/schemas/ProfileRequest'
+    Photo:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        image:
+          type: string
+          format: uri
+          nullable: true
+          readOnly: true
+        thumbnail:
+          type: string
+          format: uri
+          nullable: true
+          readOnly: true
+        width:
+          type: integer
+          readOnly: true
+        height:
+          type: integer
+          readOnly: true
+        caption:
+          type: string
+          readOnly: true
+        position:
+          type: integer
+          readOnly: true
+        is_primary:
+          type: boolean
+          readOnly: true
+      required:
+      - caption
+      - height
+      - id
+      - image
+      - is_primary
+      - position
+      - thumbnail
+      - width
+    PhotoReorderRequest:
+      type: object
+      properties:
+        ids:
+          type: array
+          items:
+            type: integer
+          minItems: 1
+      required:
+      - ids
+    PhotoUploadRequest:
+      type: object
+      properties:
+        image:
+          type: string
+          format: binary
+        caption:
+          type: string
+          maxLength: 80
+      required:
+      - image
+    Profile:
+      type: object
+      properties:
+        agency_name:
+          type: string
+          title: Agence
+          maxLength: 120
+        bio:
+          type: string
+          maxLength: 600
+    ProfileRequest:
+      type: object
+      properties:
+        agency_name:
+          type: string
+          title: Agence
+          maxLength: 120
+        bio:
+          type: string
+          maxLength: 600
+    PropertyTypeEnum:
+      enum:
+      - APARTMENT
+      - HOUSE
+      - VILLA
+      - STUDIO
+      - ROOM
+      - LAND
+      - OFFICE
+      type: string
+      description: |-
+        * `APARTMENT` - Appartement
+        * `HOUSE` - Maison
+        * `VILLA` - Villa
+        * `STUDIO` - Studio
+        * `ROOM` - Chambre
+        * `LAND` - Terrain
+        * `OFFICE` - Bureau / local
+    ProviderEnum:
+      enum:
+      - WAVE_LINK
+      - SIMULATION
+      type: string
+      description: |-
+        * `WAVE_LINK` - Wave Business (lien de paiement)
+        * `SIMULATION` - Simulation (démonstration)
+    PublicSignupRoleEnum:
+      enum:
+      - CUSTOMER
+      - OWNER
+      type: string
+      description: |-
+        * `CUSTOMER` - Client
+        * `OWNER` - Propriétaire
+    PublicUser:
+      type: object
+      description: 'Informations minimales affichées sur une annonce : jamais d''e-mail
+        ni de téléphone.'
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+        role:
+          $ref: '#/components/schemas/UserRoleEnum'
+        date_joined:
+          type: string
+          format: date-time
+        agency_name:
+          type: string
+          readOnly: true
+      required:
+      - agency_name
+      - id
+      - name
+    PublicationRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/PublicationStatusEnum'
+      required:
+      - status
+    PublicationStatusEnum:
+      enum:
+      - DRAFT
+      - PUBLISHED
+      - ARCHIVED
+      - SUSPENDED
+      type: string
+      description: |-
+        * `DRAFT` - Brouillon
+        * `PUBLISHED` - Publiée
+        * `ARCHIVED` - Archivée
+        * `SUSPENDED` - Suspendue par la modération
+    ReasonEnum:
+      enum:
+      - FRAUD
+      - MISLEADING_PHOTOS
+      - WRONG_INFO
+      - UNAVAILABLE
+      - ABUSIVE_FEES
+      - OTHER
+      type: string
+      description: |-
+        * `FRAUD` - Arnaque ou fraude suspectée
+        * `MISLEADING_PHOTOS` - Photos trompeuses
+        * `WRONG_INFO` - Informations erronées (prix, surface…)
+        * `UNAVAILABLE` - Logement plus disponible
+        * `ABUSIVE_FEES` - Frais de courtage abusifs demandés
+        * `OTHER` - Autre
+    RegisterRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 8
+          maxLength: 128
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        phone:
+          type: string
+          maxLength: 20
+        role:
+          allOf:
+          - $ref: '#/components/schemas/PublicSignupRoleEnum'
+          default: CUSTOMER
+      required:
+      - email
+      - first_name
+      - last_name
+      - password
+    Report:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        listing:
+          type: string
+          format: uuid
+        listing_title:
+          type: string
+          readOnly: true
+        reason:
+          $ref: '#/components/schemas/ReasonEnum'
+        reason_label:
+          type: string
+          readOnly: true
+        details:
+          type: string
+          maxLength: 1000
+        status:
+          $ref: '#/components/schemas/ReportStatusEnum'
+        status_label:
+          type: string
+          readOnly: true
+        resolution_note:
+          type: string
+          maxLength: 1000
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        handled_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - created_at
+      - id
+      - listing
+      - listing_title
+      - reason
+      - reason_label
+      - status_label
+    ReportCreateRequest:
+      type: object
+      properties:
+        listing:
+          type: string
+          format: uuid
+        reason:
+          $ref: '#/components/schemas/ReasonEnum'
+        details:
+          type: string
+          default: ''
+          maxLength: 1000
+      required:
+      - listing
+      - reason
+    ReportHandleRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/ReportHandleStatusEnum'
+        note:
+          type: string
+          default: ''
+          maxLength: 1000
+        suspend_listing:
+          type: boolean
+          default: false
+      required:
+      - status
+    ReportHandleStatusEnum:
+      enum:
+      - IN_REVIEW
+      - RESOLVED
+      - DISMISSED
+      type: string
+      description: |-
+        * `IN_REVIEW` - IN_REVIEW
+        * `RESOLVED` - RESOLVED
+        * `DISMISSED` - DISMISSED
+    ReportStatusEnum:
+      enum:
+      - OPEN
+      - IN_REVIEW
+      - RESOLVED
+      - DISMISSED
+      type: string
+      description: |-
+        * `OPEN` - Ouvert
+        * `IN_REVIEW` - En cours d'examen
+        * `RESOLVED` - Traité (mesure prise)
+        * `DISMISSED` - Classé sans suite
+    Request:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/VerificationRequestStatusEnum'
+        submitted_at:
+          type: string
+          format: date-time
+          readOnly: true
+        decided_at:
+          type: string
+          format: date-time
+          nullable: true
+        decided_by_name:
+          type: string
+          nullable: true
+          readOnly: true
+        decision_reason:
+          type: string
+          maxLength: 1000
+        documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/Document'
+          readOnly: true
+      required:
+      - decided_by_name
+      - documents
+      - id
+      - submitted_at
+    Review:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        owner_rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        comment:
+          type: string
+          maxLength: 1000
+        author_name:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - author_name
+      - created_at
+      - id
+      - owner_rating
+      - rating
+    ReviewCreateRequest:
+      type: object
+      properties:
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        owner_rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        comment:
+          type: string
+          default: ''
+          maxLength: 1000
+      required:
+      - owner_rating
+      - rating
+    ReviewModerationRequest:
+      type: object
+      properties:
+        hide:
+          type: boolean
+        note:
+          type: string
+          minLength: 1
+          maxLength: 300
+      required:
+      - hide
+      - note
+    ReviewStatusEnum:
+      enum:
+      - PUBLISHED
+      - HIDDEN
+      type: string
+      description: |-
+        * `PUBLISHED` - Publié
+        * `HIDDEN` - Masqué par la modération
+    SignRequest:
+      type: object
+      properties:
+        version_number:
+          type: integer
+          minimum: 1
+        consent:
+          type: boolean
+      required:
+      - consent
+      - version_number
+    Slot:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+      required:
+      - ends_at
+      - id
+      - starts_at
+    SlotBatchRequest:
+      type: object
+      properties:
+        listing:
+          type: string
+          format: uuid
+        date:
+          type: string
+          format: date
+        start_time:
+          type: string
+          format: time
+        end_time:
+          type: string
+          format: time
+        duration_minutes:
+          type: integer
+          maximum: 240
+          minimum: 15
+          default: 30
+      required:
+      - date
+      - end_time
+      - listing
+      - start_time
+    SmsStatusEnum:
+      enum:
+      - NOT_REQUESTED
+      - NO_PHONE
+      - LOGGED_NOT_SENT
+      - SENT
+      - FAILED
+      type: string
+      description: |-
+        * `NOT_REQUESTED` - SMS non demandé
+        * `NO_PHONE` - Pas de numéro
+        * `LOGGED_NOT_SENT` - Journalisé (aucun SMS réellement envoyé)
+        * `SENT` - Envoyé au fournisseur
+        * `FAILED` - Échec
+    SubmitRequest:
+      type: object
+      properties:
+        consent:
+          type: boolean
+      required:
+      - consent
+    TermsRequest:
+      type: object
+      properties:
+        special_terms:
+          type: string
+          maxLength: 3000
+      required:
+      - special_terms
+    Transaction:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        reference:
+          type: string
+          maxLength: 20
+        listing:
+          allOf:
+          - $ref: '#/components/schemas/ListingCard'
+          readOnly: true
+        amount:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          title: Montant lié au logement (FCFA)
+        amount_kind:
+          $ref: '#/components/schemas/AmountKindEnum'
+        amount_kind_label:
+          type: string
+          readOnly: true
+        fee_amount:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          title: Frais de dossier (FCFA)
+        total_amount:
+          type: integer
+          readOnly: true
+        currency:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/TransactionStatusEnum'
+          default: PENDING
+        status_label:
+          type: string
+          readOnly: true
+        provider:
+          $ref: '#/components/schemas/ProviderEnum'
+        provider_label:
+          type: string
+          readOnly: true
+        is_simulated:
+          type: boolean
+        customer_name:
+          type: string
+          readOnly: true
+        paid_at:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        contract:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+      required:
+      - amount
+      - amount_kind
+      - amount_kind_label
+      - contract
+      - created_at
+      - currency
+      - customer_name
+      - fee_amount
+      - id
+      - listing
+      - provider_label
+      - reference
+      - status_label
+      - total_amount
+    TransactionCancelRequest:
+      type: object
+      properties:
+        note:
+          type: string
+          default: ''
+          maxLength: 300
+    TransactionDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        reference:
+          type: string
+          maxLength: 20
+        listing:
+          allOf:
+          - $ref: '#/components/schemas/ListingCard'
+          readOnly: true
+        amount:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          title: Montant lié au logement (FCFA)
+        amount_kind:
+          $ref: '#/components/schemas/AmountKindEnum'
+        amount_kind_label:
+          type: string
+          readOnly: true
+        fee_amount:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          title: Frais de dossier (FCFA)
+        total_amount:
+          type: integer
+          readOnly: true
+        currency:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/TransactionStatusEnum'
+          default: PENDING
+        status_label:
+          type: string
+          readOnly: true
+        provider:
+          $ref: '#/components/schemas/ProviderEnum'
+        provider_label:
+          type: string
+          readOnly: true
+        is_simulated:
+          type: boolean
+        customer_name:
+          type: string
+          readOnly: true
+        paid_at:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        contract:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/Event'
+          readOnly: true
+        attempts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Attempt'
+          readOnly: true
+      required:
+      - amount
+      - amount_kind
+      - amount_kind_label
+      - attempts
+      - contract
+      - created_at
+      - currency
+      - customer_name
+      - events
+      - fee_amount
+      - id
+      - listing
+      - provider_label
+      - reference
+      - status_label
+      - total_amount
+    TransactionStatusEnum:
+      enum:
+      - PENDING
+      - PAID
+      - FAILED
+      - CANCELLED
+      - REFUNDED
+      type: string
+      description: |-
+        * `PENDING` - En attente de paiement
+        * `PAID` - Payée
+        * `FAILED` - Échouée
+        * `CANCELLED` - Annulée
+        * `REFUNDED` - Remboursée
+    TransactionTypeEnum:
+      enum:
+      - RENT
+      - SALE
+      type: string
+      description: |-
+        * `RENT` - Location
+        * `SALE` - Vente
+    UserRoleEnum:
+      enum:
+      - ADMIN
+      - AGENT
+      - OWNER
+      - CUSTOMER
+      type: string
+      description: |-
+        * `ADMIN` - Administrateur
+        * `AGENT` - Agent immobilier
+        * `OWNER` - Propriétaire
+        * `CUSTOMER` - Client
+    VerificationDocumentTypeEnum:
+      enum:
+      - ID_CARD
+      - PASSPORT
+      - LAND_TITLE
+      - DEED
+      - MANDATE
+      - UTILITY_BILL
+      - OTHER
+      type: string
+      description: |-
+        * `ID_CARD` - Carte nationale d'identité
+        * `PASSPORT` - Passeport
+        * `LAND_TITLE` - Titre foncier
+        * `DEED` - Acte de vente / bail / délibération
+        * `MANDATE` - Mandat de gestion (agent)
+        * `UTILITY_BILL` - Facture (Senelec, SDE…)
+        * `OTHER` - Autre justificatif
+    VerificationRequestStatusEnum:
+      enum:
+      - PENDING
+      - APPROVED
+      - REJECTED
+      - INVALIDATED
+      type: string
+      description: |-
+        * `PENDING` - En attente
+        * `APPROVED` - Approuvée
+        * `REJECTED` - Rejetée
+        * `INVALIDATED` - Invalidée (annonce modifiée)
+    VerificationStatusEnum:
+      enum:
+      - NOT_SUBMITTED
+      - PENDING
+      - APPROVED
+      - REJECTED
+      type: string
+      description: |-
+        * `NOT_SUBMITTED` - Non soumise
+        * `PENDING` - En cours d'examen
+        * `APPROVED` - Vérifiée
+        * `REJECTED` - Refusée
+    Version:
+      type: object
+      properties:
+        number:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        content:
+          type: string
+        content_sha256:
+          type: string
+          maxLength: 64
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - content
+      - content_sha256
+      - created_at
+      - number
+    Visit:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        listing:
+          allOf:
+          - $ref: '#/components/schemas/ListingCard'
+          readOnly: true
+        slot:
+          allOf:
+          - $ref: '#/components/schemas/Slot'
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/VisitStatusEnum'
+          default: PENDING
+        status_label:
+          type: string
+          readOnly: true
+        message:
+          type: string
+          maxLength: 500
+        customer_name:
+          type: string
+          readOnly: true
+        host_name:
+          type: string
+          readOnly: true
+        address:
+          type: string
+          nullable: true
+          readOnly: true
+        contact_phone:
+          type: string
+          nullable: true
+          readOnly: true
+        my_role:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        confirmed_at:
+          type: string
+          format: date-time
+          nullable: true
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+        cancelled_at:
+          type: string
+          format: date-time
+          nullable: true
+        cancel_reason:
+          type: string
+          maxLength: 300
+      required:
+      - address
+      - contact_phone
+      - created_at
+      - customer_name
+      - host_name
+      - id
+      - listing
+      - my_role
+      - slot
+      - status_label
+    VisitStatusEnum:
+      enum:
+      - PENDING
+      - CONFIRMED
+      - CANCELLED
+      - COMPLETED
+      type: string
+      description: |-
+        * `PENDING` - En attente de confirmation
+        * `CONFIRMED` - Confirmée
+        * `CANCELLED` - Annulée
+        * `COMPLETED` - Effectuée
+    VisitStatusRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/VisitStatusStatusEnum'
+        reason:
+          type: string
+          default: ''
+          maxLength: 300
+      required:
+      - status
+    VisitStatusStatusEnum:
+      enum:
+      - CONFIRMED
+      - CANCELLED
+      - COMPLETED
+      type: string
+      description: |-
+        * `CONFIRMED` - CONFIRMED
+        * `CANCELLED` - CANCELLED
+        * `COMPLETED` - COMPLETED
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

@@ -1,6 +1,11 @@
+from config.api_serializers import (
+    APIBadRequestSerializer,
+    APIErrorSerializer,
+    APIValidationErrorSerializer,
+)
 from django.conf import settings
 from django.contrib.auth import authenticate
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import generics, status
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -63,7 +68,15 @@ class RegisterView(APIView):
     authentication_classes = []
     throttle_scope = "register"
 
-    @extend_schema(request=RegisterSerializer, responses={201: AuthResponseSerializer}, tags=["auth"])
+    @extend_schema(
+    request=RegisterSerializer,
+    responses={
+        201: AuthResponseSerializer,
+        400: APIBadRequestSerializer,
+        429: APIErrorSerializer,
+    },
+    tags=["auth"],
+    )
     def post(self, request):
         serializer = RegisterSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -76,7 +89,16 @@ class LoginView(APIView):
     authentication_classes = []
     throttle_scope = "auth"
 
-    @extend_schema(request=LoginSerializer, responses={200: AuthResponseSerializer}, tags=["auth"])
+    @extend_schema(
+        request=LoginSerializer,
+        responses={
+            200: AuthResponseSerializer,
+            400: APIValidationErrorSerializer,
+            401: APIErrorSerializer,
+            429: APIErrorSerializer,
+        },
+        tags=["auth"],
+    )
     def post(self, request):
         serializer = LoginSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -93,7 +115,16 @@ class RefreshView(APIView):
     authentication_classes = []
     throttle_scope = "refresh"
 
-    @extend_schema(request=None, responses={200: AuthResponseSerializer}, tags=["auth"])
+    @extend_schema(
+    request=None,
+    responses={
+        200: AuthResponseSerializer,
+        401: APIErrorSerializer,
+        403: APIErrorSerializer,
+        429: APIErrorSerializer,
+    },
+    tags=["auth"],
+)
     def post(self, request):
         _require_ajax_header(request)
         raw = request.COOKIES.get(settings.REFRESH_COOKIE_NAME)
@@ -114,7 +145,15 @@ class LogoutView(APIView):
     permission_classes = [AllowAny]
     authentication_classes = []
 
-    @extend_schema(request=None, responses={204: None}, tags=["auth"])
+    @extend_schema(
+    request=None,
+    responses={
+        204: None,
+        403: APIErrorSerializer,
+        429: APIErrorSerializer,
+    },
+    tags=["auth"],
+)
     def post(self, request):
         _require_ajax_header(request)
         raw = request.COOKIES.get(settings.REFRESH_COOKIE_NAME)
@@ -127,8 +166,24 @@ class LogoutView(APIView):
         response.delete_cookie(settings.REFRESH_COOKIE_NAME, path=settings.REFRESH_COOKIE_PATH)
         return response
 
-
-@extend_schema(tags=["auth"])
+@extend_schema_view(
+    get=extend_schema(
+        responses={
+            200: MeSerializer,
+            401: APIErrorSerializer,
+        },
+        tags=["auth"],
+    ),
+    patch=extend_schema(
+        request=MeSerializer,
+        responses={
+            200: MeSerializer,
+            400: APIValidationErrorSerializer,
+            401: APIErrorSerializer,
+        },
+        tags=["auth"],
+    ),
+)
 class MeView(generics.RetrieveUpdateAPIView):
     serializer_class = MeSerializer
     permission_classes = [IsAuthenticated]
@@ -143,7 +198,16 @@ class PasswordResetRequestView(APIView):
     authentication_classes = []
     throttle_scope = "password_reset"
 
-    @extend_schema(request=PasswordResetRequestSerializer, responses={202: None}, tags=["auth"])
+    @extend_schema(
+    request=PasswordResetRequestSerializer,
+    responses={
+        202: None,
+        400: APIValidationErrorSerializer,
+        503: APIErrorSerializer,
+        429: APIErrorSerializer,
+    },
+    tags=["auth"],
+)
     def post(self, request):
         serializer = PasswordResetRequestSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -159,7 +223,15 @@ class PasswordResetConfirmView(APIView):
     authentication_classes = []
     throttle_scope = "password_reset"
 
-    @extend_schema(request=PasswordResetConfirmSerializer, responses={200: None}, tags=["auth"])
+    @extend_schema(
+    request=PasswordResetConfirmSerializer,
+    responses={
+        200: None,
+        400: APIBadRequestSerializer,
+        429: APIErrorSerializer,
+    },
+    tags=["auth"],
+)
     def post(self, request):
         serializer = PasswordResetConfirmSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
