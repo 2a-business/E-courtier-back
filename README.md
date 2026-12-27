@@ -1,3 +1,4 @@
+[![Backend CI](https://github.com/2a-business/E-courtier-back/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/2a-business/E-courtier-back/actions/workflows/backend-ci.yml) 
 # E-Courtier — Backend
 
 API REST de la plateforme E-Courtier, développée avec Python, Django et Django REST Framework.
